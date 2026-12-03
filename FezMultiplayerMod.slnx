@@ -1,7 +1,7 @@
 <Solution>
-  <Configurations>
-    <Platform Name="Any CPU" />
-  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
   <Project Path="FezMultiplayerDedicatedServer/FezMultiplayerDedicatedServer.csproj" />
   <Project Path="FezMultiplayerMod/FezMultiplayerMod.csproj" />
 </Solution>

@@ -105,10 +105,4 @@
     <Compile Include="..\Shared\SaveDataObserver.cs" Link="Shared\SaveDataObserver.cs" />
     <Compile Include="..\Shared\Shared.cs" Link="Shared\Shared.cs" />
   </ItemGroup>
-
-  <!-- Solution-wide / External Items -->
-  <ItemGroup>
-    <None Include="..\.editorconfig" Link=".editorconfig" />
-  </ItemGroup>
-
 </Project>
