@@ -28,7 +28,7 @@
     @IF /I [%1]==[/zip] @(
         @IF "%%R"=="win-x64" (
             @echo Packing %%R into %packedpath%\%serverExeName%-%%R.zip ...
-            @tar -acf "%packedpath%\%serverExeName%-%%R.zip" -C "%pubserve%\%%R" .
+        @powershell -command "Compress-Archive -Path '%pubserve%\%%R\*' -DestinationPath '%packedpath%\%serverExeName%-%%R.zip' -Force"
         ) ELSE (
             @echo Packing %%R into %packedpath%\%serverExeName%-%%R.tar.gz ...
             @tar -czf "%packedpath%\%serverExeName%-%%R.tar.gz" -C "%pubserve%\%%R" .
