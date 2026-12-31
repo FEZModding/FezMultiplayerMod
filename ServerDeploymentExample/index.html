@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<title>Server Status</title>
+<style>
+body {
+}
+.status-card {
+	background: color-mix(in srgb, Canvas, transparent 25%);
+	padding: 2ex;
+	border-radius: 8px;
+	box-shadow: 0 0 2ex rgb(0, 0, 0);
+	text-align: center;
+	float: right;
+	font-weight: bold;
+}
+.temp {
+	font-size: 150%;
+	color: #ff5722;
+	text-align: right;
+}
+.temp-unit {
+	font-family: sans-serif;
+
+}
+.label {
+	text-decoration: underline;
+	text-underline-position: under;
+}
+#gameserver {
+	border: none;
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100svh;
+}
+</style>
+</head>
+<body>
+<!--nav class="navbar">
+  <div class="nav-logo"><a href="#">Brand</a></div>
+  <ul class="nav-links">
+    <li><a target="gameserver" href="#">Home</a></li>
+    <li><a target="gameserver" href="#">About</a></li>
+    <li><a target="gameserver" href="#">Services</a></li>
+    <li><a target="gameserver" href="#">Contact</a></li>
+  </ul>
+</nav-->
+<div class="status-card">
+<div class="label">CPU Temps</div>
+<div class="temp"><span id="temp-c">??</span><span class="temp-unit">°C</span></div>
+<div class="temp"><span id="temp-f">??</span><span class="temp-unit">°F</span></div>
+</div>
+<iframe id="gameserver" src="" title="Game Server"></iframe>
+</body>
+<script>
+const celsiusToFahrenheit = (celsius) => {
+	return (celsius * 9 / 5) + 32;
+};
+const evtSource = new EventSource('/stream');
+const tempDisplayC = document.getElementById('temp-c');
+const tempDisplayF = document.getElementById('temp-f');
+
+evtSource.onmessage = function(event) {
+	tempDisplayC.textContent = event.data;
+	tempDisplayF.textContent = celsiusToFahrenheit(event.data).toFixed(1);
+};
+
+evtSource.onerror = function(err) {
+	console.error("EventSource failed:", err);
+	tempDisplay.textContent = "Disconnected";
+};
+
+const gameserveriframe = document.getElementById('gameserver');
+gameserveriframe.src = "http://"+location.hostname+":7777";
+
+</script>
+</html>
