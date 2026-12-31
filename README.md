@@ -53,12 +53,15 @@ Before you begin setting up the server, consider these network changes that may 
 
 ### System Requirements
 
-The server executable currently runs on .NET 10, and idk the compatibilities and requirements for that 
+The server release builds are self-contained .NET 10 executables (no separate .NET runtime installation required).
 
 ### Starting the server
-To start a server, download `FezMultiplayerServer.zip` from https://github.com/FEZModding/FezMultiplayerMod/releases/latest and run the contained `FezMultiplayerServer.exe`
-After running FezMultiplayerServer.exe, a `FezMultiplayerServer.ini` configuration file will appear.
+To start a server, download the release archive for your platform from https://github.com/FEZModding/FezMultiplayerMod/releases/latest and run the contained executable.
+
+After running the server for the first time, a `FezMultiplayerServer.ini` configuration file will appear.
 In the generated `FezMultiplayerServer.ini` configuration file, you will find options to change how the multiplayer server works.
+
+For an automated headless Linux / Raspberry Pi setup example (including Samba file sharing, auto-reloading on update, and a web monitor), see [ServerDeploymentExample](./ServerDeploymentExample/README.md).
 
 ### Multiplayer Server command line arguments
 
