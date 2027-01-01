@@ -811,7 +811,7 @@ namespace FezSharedTools
         /// <returns>the amount of time, in ticks, it took to read the data to the network</returns>
         protected long ReadClientGameTickPacket(BinaryNetworkReader reader, ref MiscClientData retval, Guid playerUuid)
         {
-            Stopwatch sw = new Stopwatch();
+            Stopwatch sw = Stopwatch.StartNew();
             string sig = reader.ReadStringAsByteArrayWithLength(ProtocolSignature.Length);
             string ver = reader.ReadStringAsByteArrayWithLength(MaxProtocolVersionLength);
             ValidateProcotolAndVersion(sig, ver);
@@ -847,7 +847,7 @@ namespace FezSharedTools
             retval.Metadata = playerMetadata;
             retval.Disconnecting = Disconnecting;
             retval.ResendSaveData = ResendSaveData;
-            return sw.ElapsedTicks;
+            return sw.Elapsed.Ticks;
         }
 #else
         /// <summary>
@@ -901,7 +901,7 @@ namespace FezSharedTools
                 writer0.Flush();
                 sw.Stop();
             }
-            return sw.ElapsedTicks;
+            return sw.Elapsed.Ticks;
         }
 #endif
 #if FEZCLIENT

@@ -47,7 +47,7 @@ namespace FezMultiplayerDedicatedServer
             public readonly DateTime joinTime = DateTime.UtcNow;
             public TimeSpan TimeSinceJoin => DateTime.UtcNow - joinTime;
             public double NetworkSpeedUpDown = 0;
-            public DateTime LevelChangeTime = DateTime.Now;
+            public DateTime LevelChangeTime = DateTime.UtcNow;
 
             public ServerPlayerMetadata(Socket client, Guid Uuid, string CurrentLevelName, Vector3 Position, Viewpoint CameraViewpoint, ActionType Action, int AnimFrame, HorizontalDirection LookingDirection, long LastUpdateTimestamp)
             : base(Uuid, CurrentLevelName, Position, CameraViewpoint, Action, AnimFrame, LookingDirection, LastUpdateTimestamp)
@@ -274,6 +274,8 @@ namespace FezMultiplayerDedicatedServer
         private static float DefaultTimeFactor => 260f;
         public double TimeScale = 1;
         private static long lastTimeUpdate = 0;
+        private static readonly List<Guid> KeysToRemove = new List<Guid>();
+
         public void Update()
         {
             if (FatalException != null)
@@ -281,10 +283,11 @@ namespace FezMultiplayerDedicatedServer
                 throw FatalException;//This should never happen
             }
             long curtime = DateTime.UtcNow.Ticks;
-            List<Guid> KeysToRemove = new List<Guid>();
+            long timeoutTicks = (long)(overduetimeout * TimeSpan.TicksPerMillisecond);
+            KeysToRemove.Clear();
             foreach (var kvpair in DisconnectedPlayers)
             {
-                if ((curtime - kvpair.Value) / (double)TimeSpan.TicksPerMillisecond >= overduetimeout)
+                if ((curtime - kvpair.Value) >= timeoutTicks)
                 {
                     KeysToRemove.Add(kvpair.Key);
                     //Don't remove the keys while iterating over the ConcurrentDictionary
@@ -294,9 +297,9 @@ namespace FezMultiplayerDedicatedServer
             {
                 _ = DisconnectedPlayers.TryRemove(k, out _);
             }
-            long curTime = timer.ElapsedTicks;
-            sharedSaveData.TimeOfDay += TimeSpan.FromTicks((long)Math.Round((curTime - lastTimeUpdate) * DefaultTimeFactor * TimeScale));
+            long curTime = timer.Elapsed.Ticks;
             long timeDiff = curTime - lastTimeUpdate;
+            sharedSaveData.TimeOfDay += TimeSpan.FromTicks((long)Math.Round((curTime - lastTimeUpdate) * DefaultTimeFactor * TimeScale));
             sharedSaveData.PlayTime += timeDiff;
             sharedSaveData.SinceLastSaved += timeDiff;
             lastTimeUpdate = curTime;
@@ -456,7 +459,7 @@ namespace FezMultiplayerDedicatedServer
                                 }
                                 MiscClientData clientData = new MiscClientData(null, false, new HashSet<Guid>(MiscClientData.MaxRequestedAppearancesSize), false);
                                 ReadClientGameTickPacket(reader, ref clientData, uuid);
-                                SpeedUpDown.Enqueue(stopwatch.ElapsedTicks);
+                                SpeedUpDown.Enqueue(stopwatch.Elapsed.Ticks);
                                 bool Disconnecting = clientData.Disconnecting;
                                 bool ResendSaveData = clientData.ResendSaveData;
                                 PlayerMetadata playerMetadata = clientData.Metadata;
@@ -476,7 +479,7 @@ namespace FezMultiplayerDedicatedServer
                                     {
                                         if (currentval.CurrentLevelName != playerMetadata.CurrentLevelName)
                                         {
-                                            currentval.LevelChangeTime = DateTime.Now;
+                                            currentval.LevelChangeTime = DateTime.UtcNow;
                                         }
                                         currentval.CopyValuesFrom(playerMetadata);
                                     }
@@ -518,7 +521,7 @@ namespace FezMultiplayerDedicatedServer
                                             GetPlayerAppearances(PlayerAppearancesFilter), null, requestAppearance, ResendSaveData ? sharedSaveData : null, sharedSaveData.TimeOfDay);
                                     }
                                     ReadClientGameTickPacket(reader, ref clientData, uuid);
-                                    SpeedUpDown.Enqueue(stopwatch.ElapsedTicks);
+                                    SpeedUpDown.Enqueue(stopwatch.Elapsed.Ticks);
                                     Disconnecting = clientData.Disconnecting;
                                     ResendSaveData = clientData.ResendSaveData;
                                     playerMetadata = clientData.Metadata;

@@ -115,3 +115,6 @@ various bug fixes and improvements
 added a virtual keyboard for controller text input
 changed `x86` dedicated server build to separate `win-x64`, `linux-x64`, and `osx-x64` releases.
 
+0.8.2 - 2027-01-01T02:43:29Z
+fixed a bug where timers wouldn't run at the correct speeds
+

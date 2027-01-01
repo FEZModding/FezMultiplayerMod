@@ -815,17 +815,23 @@ namespace FezGame.MultiplayerMod
             }
         }
         private static readonly ScrollButtonState scrollButtonUp = new ScrollButtonState(-1), scrollButtonDown = new ScrollButtonState(1);
+        private static bool DidFirstLANCheck = false;
         public override void Update(GameTime gameTime)
         {
             if (!ServiceHelper.FirstLoadDone)
             {
                 return;
             }
+            if (!HasFocus)
+            {
+                DidFirstLANCheck = false;
+            }
             SinceLastUpdateList += gameTime.ElapsedGameTime;
-            if (SinceLastUpdateList > FirstUpdateInterval)
+            if (SinceLastUpdateList > FirstUpdateInterval && !DidFirstLANCheck)
             {
                 cachedMenuListOptions = GetListOptions();
                 SinceLastUpdateList = TimeSpan.Zero;
+                DidFirstLANCheck = true;
             }
             if (SinceLastUpdateList > UpdateInterval)
             {

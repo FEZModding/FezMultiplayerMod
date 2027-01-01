@@ -208,6 +208,7 @@ namespace FezGame.MultiplayerMod
                             {
                                 Thread.Sleep(0);
                             }
+                            HasUpdate = false;
                             stopwatch.Start();
                             if (!disconnectRequested)
                             {
@@ -240,7 +241,7 @@ namespace FezGame.MultiplayerMod
                                     requestSavaData = RefetchSaveData = false;
                                     SaveDataObserver.newChanges.ClearChanges();
                                 }
-                                ConnectionLatencyUpDown = (uint)stopwatch.ElapsedTicks;
+                                ConnectionLatencyUpDown = (uint)stopwatch.Elapsed.Ticks;
                             }
                             else
                             {
