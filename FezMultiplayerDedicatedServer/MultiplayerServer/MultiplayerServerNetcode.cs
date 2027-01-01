@@ -1027,6 +1027,7 @@ namespace FezMultiplayerDedicatedServer
                             case '{Uri_players}':
                                 var p=null;
                                 let servertime = 0;
+                                let pcount = 0;
                                 (p=message.split(""\n"").filter(a=>a.length>0)).forEach((m,mi)=>{{
                                     if(mi==0){{
                                         servertime=Number(m);
@@ -1040,6 +1041,7 @@ namespace FezMultiplayerDedicatedServer
                                         serverUptime.textContent=m;
                                         return;
                                     }}
+                                    pcount += 1;
                                     var o=Object.fromEntries(m.split(""\t"").map(aa=>aa.split('=')));
                                     var tr = tbod.querySelector('[data-uuid=""'+o.Uuid+'""]');
                                     function setData(cell,c){{
@@ -1075,8 +1077,8 @@ namespace FezMultiplayerDedicatedServer
                                         }}
                                     }});
                                 }});
-                                if(pCountElem.textContent != p.length.toString())
-                                    pCountElem.textContent = p.length - 3;
+                                if(pCountElem.textContent != pcount.toString())
+                                    pCountElem.textContent = pcount;
                                 break;
                             case '{Uri_disconnects}':
                                 message.split(""\n"").forEach(uuid=>tbod.querySelector('[data-uuid=""'+uuid+'""]')?.remove());
