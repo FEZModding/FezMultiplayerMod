@@ -117,4 +117,5 @@ changed `x86` dedicated server build to separate `win-x64`, `linux-x64`, and `os
 
 0.8.2 - 2027-01-01T02:43:29Z
 fixed a bug where timers wouldn't run at the correct speeds
+fixed a bug where the server's web interface would show 1 more player than it should
 

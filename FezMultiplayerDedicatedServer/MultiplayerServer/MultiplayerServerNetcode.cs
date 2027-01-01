@@ -1076,7 +1076,7 @@ namespace FezMultiplayerDedicatedServer
                                     }});
                                 }});
                                 if(pCountElem.textContent != p.length.toString())
-                                    pCountElem.textContent = p.length - 2;
+                                    pCountElem.textContent = p.length - 3;
                                 break;
                             case '{Uri_disconnects}':
                                 message.split(""\n"").forEach(uuid=>tbod.querySelector('[data-uuid=""'+uuid+'""]')?.remove());
